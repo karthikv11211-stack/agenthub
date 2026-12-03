@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agenthub | Agent Support Portal</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #202938;
+}
+
+header {
+  background: #172554;
+  color: white;
+  padding: 22px 7%;
+}
+
+header h1 {
+  margin: 0;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #dbeafe;
+}
+
+nav {
+  background: white;
+  padding: 15px 7%;
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 6px #00000010;
+}
+
+nav a {
+  text-decoration: none;
+  color: #172554;
+  font-weight: bold;
+}
+
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.welcome {
+  margin: 30px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.card h3 {
+  color: #1d4ed8;
+}
+
+.card a {
+  color: #1d4ed8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Agenthub</h1>
+  <p>One place for all agent support information</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#process">Processes</a>
+  <a href="#scripts">Call Scripts</a>
+  <a href="#forms">Forms</a>
+  <a href="#help">Help</a>
+</nav>
+
+<main>
+
+  <section class="welcome">
+    <h2>Welcome to Agenthub</h2>
+    <p>Find process information, customer support guidelines,
+    call scripts and important updates in one place.</p>
+
+    <input
+      class="search"
+      id="search"
+      type="text"
+      placeholder="Search agent information..."
+      oninput="searchCards()"
+    >
+  </section>
+
+  <section class="cards" id="process">
+
+    <div class="card">
+      <h3>Process Information</h3>
+      <p>View process details and customer handling guidelines.</p>
+      <a href="#">View Details →</a>
+    </div>
+
+    <div class="card" id="scripts">
+      <h3>Call Scripts</h3>
+      <p>Find standard opening, closing and customer response scripts.</p>
+      <a href="#">View Scripts →</a>
+    </div>
+
+    <div class="card">
+      <h3>SOP & Guidelines</h3>
+      <p>Access standard operating procedures and work instructions.</p>
+      <a href="#">View SOP →</a>
+    </div>
+
+    <div class="card" id="forms">
+      <h3>Customer Forms</h3>
+      <p>Access approved forms and customer information links.</p>
+      <a href="#">Open Forms →</a>
+    </div>
+
+    <div class="card">
+      <h3>Important Updates</h3>
+      <p>Read the latest process announcements and changes.</p>
+      <a href="#">Read Updates →</a>
+    </div>
+
+    <div class="card" id="help">
+      <h3>Agent Help</h3>
+      <p>Find answers to common questions and support guidance.</p>
+      <a href="#">Get Help →</a>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  Agenthub | Agent Support Portal
+</footer>
+
+<script>
+function searchCards() {
+  const query = document.getElementById("search")
+    .value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display = card.innerText
+      .toLowerCase().includes(query) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
